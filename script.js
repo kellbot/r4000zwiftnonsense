@@ -21,7 +21,7 @@ fetch('bikedata.json')
                     bikeDistanceNeeded += level.distance_needed || 0;
                     bikeCompletedDistance += level.distance_completed || 0;
                     
-                    totalDistanceNeeded += level.distance_needed;
+                    totalDistanceNeeded += level.distance_needed || 0;
                     completedDistance += level.distance_completed || 0;
 
                     totalDropsNeeded += level.price || 0;
