@@ -64,8 +64,8 @@ fetch('bikedata.json')
         
         // Update the overall display
         document.getElementById('totalDropsNeeded').textContent = formatNumber(totalDropsNeeded);
-        document.getElementById('completedDrops').textContent = completedDrops.toLocaleString();
-        document.getElementById('remainingDrops').textContent = (totalDropsNeeded - completedDrops).toLocaleString();
+        document.getElementById('completedDrops').textContent = formatNumber(completedDrops);
+        document.getElementById('remainingDrops').textContent = formatNumber(totalDropsNeeded - completedDrops);
         document.getElementById('totalDistanceNeeded').textContent = totalDistanceNeeded.toLocaleString();
         document.getElementById('completedDistance').textContent = completedDistance.toLocaleString();
         document.getElementById('remainingDistance').textContent = remainingDistance.toLocaleString();
@@ -194,9 +194,9 @@ function populateActivities(activities) {
 
 function formatNumber(bigNumber){
    if (bigNumber > 1000000)
-     return (bigNumber/1000000).toLocaleString() + "M";
+     return (bigNumber/1000000).toPrecision(2).toLocaleString() + "M";
    if (bigNumber > 100000)
-     return (bigNumber/1000).toLocaleString() + "K";
+     return (bigNumber/1000).toPrecision(2).toLocaleString() + "K";
    return bigNumber;
 }
 
