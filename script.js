@@ -63,7 +63,7 @@ fetch('bikedata.json')
             : 0;
         
         // Update the overall display
-        document.getElementById('totalDropsNeeded').textContent = totalDropsNeeded.toLocaleString();
+        document.getElementById('totalDropsNeeded').textContent = formatNumber(totalDropsNeeded);
         document.getElementById('completedDrops').textContent = completedDrops.toLocaleString();
         document.getElementById('remainingDrops').textContent = (totalDropsNeeded - completedDrops).toLocaleString();
         document.getElementById('totalDistanceNeeded').textContent = totalDistanceNeeded.toLocaleString();
@@ -189,6 +189,17 @@ function populateActivities(activities) {
     document.getElementById('dphRs').textContent = Math.round(averageDropsPerHour).toLocaleString();
     activitiesContent.innerHTML = activitiesHTML;
 }
+
+// Number formating
+
+function formatNumber(bigNumber){
+   if (bigNumber > 1000000)
+     return (bigNumber/1000000).toLocaleString() + "M";
+   if (bigNumber > 100000)
+     return (bigNumber/1000).toLocaleString() + "K";
+   return bigNumber;
+}
+
 
 // Toggle panel functionality
 const toggleBtn = document.getElementById('togglePanelBtn');
