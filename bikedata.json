@@ -68,25 +68,25 @@
                     "level": 1,
                     "price": 25000,
                     "distance_needed": 100,
-                    "distance_completed": 0,
-                    "purchased": false,
-                    "purchase_date": null
+                    "distance_completed": 100,
+                    "purchased": true,
+                    "purchase_date": "2026-10-11"
                 },
                 {
                     "level": 2,
                     "price": 50000,
                     "distance_needed": 130,
-                    "distance_completed": 0,
-                    "purchased": false,
-                    "purchase_date": null
+                    "distance_completed": 130,
+                    "purchased": true,
+                    "purchase_date": "2026-11-07"
                 },
                 {
                     "level": 3,
                     "price": 75000,
                     "distance_needed": 160,
                     "distance_completed": 0,
-                    "purchased": false,
-                    "purchase_date": null
+                    "purchased": true,
+                    "purchase_date": "2026-11-26"
                 },
                 {
                     "level": 4,
