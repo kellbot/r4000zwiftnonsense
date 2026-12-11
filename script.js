@@ -6,7 +6,7 @@ fetch('bikedata.json')
 
         let totalDistanceNeeded = 0;
         let completedDistance = 0;
-        let completedDrops = data.activities.at(-1).drop_total;
+        let completedDrops = data.activities.at(-1).drop_total; // Current drops in account as of most recent activity
         const bikeProgressBarsContainer = document.getElementById('bikeProgressBars');
         
         // Loop through all bikes
@@ -17,15 +17,19 @@ fetch('bikedata.json')
             // Loop through all levels in each bike
             bike.levels.forEach(level => {
                 // Sum distance_needed where purchased is false
-                // if (level.purchased === false && level.distance_needed) {
+       
                     bikeDistanceNeeded += level.distance_needed || 0;
                     bikeCompletedDistance += level.distance_completed || 0;
                     
                     totalDistanceNeeded += level.distance_needed || 0;
                     completedDistance += level.distance_completed || 0;
 
-                    totalDropsNeeded += level.price || 0;
-                // }
+                 totalDropsNeeded += level.price || 0;
+                
+                 if (level.purchased) {
+                   completedDrops += level.price || 0;
+                 }
+             
             });
             
             // Calculate progress for this bike
