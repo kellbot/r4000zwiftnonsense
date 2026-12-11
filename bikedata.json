@@ -180,8 +180,8 @@
         {
             "timestamp": "2025-11-26T14:45:00Z",
             "duration": "1:13:00",
-            "starting_drops" : 250936,
+            "starting_drops": 250936,
             "drop_total": 275500
-        },
+        }
     ]
 }
