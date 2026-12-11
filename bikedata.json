@@ -30,7 +30,7 @@
                     "level": 3,
                     "price": 75000,
                     "distance_needed": 160,
-                    "distance_completed": 0,
+                    "distance_completed": 160,
                     "purchased": true,
                     "purchase_date": "2026-01-25"
                 },
@@ -84,7 +84,7 @@
                     "level": 3,
                     "price": 75000,
                     "distance_needed": 160,
-                    "distance_completed": 0,
+                    "distance_completed": 160,
                     "purchased": true,
                     "purchase_date": "2026-11-26"
                 },
@@ -120,7 +120,7 @@
                     "level": 1,
                     "price": 50000,
                     "distance_needed": 160,
-                    "distance_completed": 100,
+                    "distance_completed": 0,
                     "purchased": false,
                     "purchase_date": "2025-02-10"
                 },
@@ -176,6 +176,12 @@
             "timestamp": "2025-11-11T14:45:00Z",
             "duration": "1:25:05",
             "drop_total": 695257
-        }
+        },
+        {
+            "timestamp": "2025-11-26T14:45:00Z",
+            "duration": "1:13:00",
+            "starting_drops" : 250936,
+            "drop_total": 275500
+        },
     ]
 }
