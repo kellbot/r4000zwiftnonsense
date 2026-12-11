@@ -182,6 +182,12 @@
             "duration": "1:13:00",
             "starting_drops": 250936,
             "drop_total": 275500
+        },
+        {
+            "timestamp": "2026-12-11T14:45:00Z",
+            "duration": "0:17:57",
+            "starting_drops": 435715,
+            "drop_total": 442714
         }
     ]
 }
