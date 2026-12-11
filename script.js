@@ -17,7 +17,7 @@ fetch('bikedata.json')
             // Loop through all levels in each bike
             bike.levels.forEach(level => {
                 // Sum distance_needed where purchased is false
-                if (level.purchased === false && level.distance_needed) {
+                // if (level.purchased === false && level.distance_needed) {
                     bikeDistanceNeeded += level.distance_needed;
                     bikeCompletedDistance += level.distance_completed || 0;
                     
@@ -25,7 +25,7 @@ fetch('bikedata.json')
                     completedDistance += level.distance_completed || 0;
 
                     totalDropsNeeded += level.price || 0;
-                }
+                // }
             });
             
             // Calculate progress for this bike
