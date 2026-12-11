@@ -18,7 +18,7 @@ fetch('bikedata.json')
             bike.levels.forEach(level => {
                 // Sum distance_needed where purchased is false
                 // if (level.purchased === false && level.distance_needed) {
-                    bikeDistanceNeeded += level.distance_needed;
+                    bikeDistanceNeeded += level.distance_needed || 0;
                     bikeCompletedDistance += level.distance_completed || 0;
                     
                     totalDistanceNeeded += level.distance_needed;
