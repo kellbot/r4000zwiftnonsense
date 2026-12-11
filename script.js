@@ -194,9 +194,9 @@ function populateActivities(activities) {
 
 function formatNumber(bigNumber){
    if (bigNumber > 1000000)
-     return (bigNumber/1000000).toPrecision(2).toLocaleString() + "M";
+     return (bigNumber/1000000).toPrecision(4).toLocaleString() + "M";
    if (bigNumber > 100000)
-     return (bigNumber/1000).toPrecision(2).toLocaleString() + "K";
+     return (bigNumber/1000).toPrecision(4).toLocaleString() + "K";
    return bigNumber;
 }
 
