@@ -45,6 +45,10 @@ h2 {
     font-style: italic;
 }
 
+.photo {
+    max-width: 100%;
+}
+
 .completion-date {
     font-size: 1rem;
     color: #667eea;
