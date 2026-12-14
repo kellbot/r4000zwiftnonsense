@@ -1,3 +1,6 @@
+Zwift 4000 tracker
+
+Home Assitant action YAML
 ```
 alias: Zwift Drop Record
 description: Record Zwift session data to R4000 tracker
@@ -12,7 +15,7 @@ actions:
   - variables:
       start_date: '{{ now().strftime(''%Y-%m-%d'') }}'
       start_time: '{{ now().strftime(''%I:%M %p'') }}'
-      start_drops: '{{ states(''sensor.basement_zwift_kelly_maguire_coalition_drops'')}}'
+      start_drops: '{{ states(''sensor.basement_zwift_world'')}}'
   - wait_for_trigger:
       - trigger: state
         entity_id: sensor.basement_zwift_world
