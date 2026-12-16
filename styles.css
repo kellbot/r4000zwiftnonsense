@@ -37,6 +37,11 @@ h2 {
     margin-bottom: 20px;
 }
 
+h3 { 
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
 .riding-schedule {
     font-size: 0.9rem;
     color: #666;
@@ -98,14 +103,14 @@ h2 {
     color: #667eea;
 }
 
-.stats {
+.stats, .drop-summaries {
     display: flex;
     justify-content: space-between;
     gap: 20px;
     margin-bottom: 30px;
 }
 
-.stat {
+.stat, .drop-summary {
     flex: 1;
     background: #f8f9fa;
     padding: 15px;
@@ -113,14 +118,14 @@ h2 {
     text-align: center;
 }
 
-.stat .label {
+.stat .label, .drop-summary .label {
     display: block;
     font-size: 0.85rem;
     color: #666;
     margin-bottom: 5px;
 }
 
-.stat .value {
+.stat .value, .drop-summary .value {
     font-size: 1.5rem;
     font-weight: bold;
     color: #667eea;

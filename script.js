@@ -1,4 +1,5 @@
  let totalDropsNeeded = 10000000;
+ let completedDrops = 0;
        
 fetch('bikedata.json')
     .then(response => response.json())
@@ -6,7 +7,7 @@ fetch('bikedata.json')
 
         let totalDistanceNeeded = 0;
         let completedDistance = 0;
-        let completedDrops = data.activities.at(-1).drop_total; // Current drops in account as of most recent activity
+        completedDrops = data.activities.at(-1).drop_total; // Current drops in account as of most recent activity
         const bikeProgressBarsContainer = document.getElementById('bikeProgressBars');
         
         // Loop through all bikes
@@ -62,28 +63,26 @@ fetch('bikedata.json')
             ? Math.round((completedDistance / totalDistanceNeeded) * 100) 
             : 0;
         
+    
+
         // Update the overall display
         document.getElementById('totalDropsNeeded').textContent = formatNumber(totalDropsNeeded);
-        document.getElementById('completedDrops').textContent = formatNumber(completedDrops);
-        document.getElementById('remainingDrops').textContent = formatNumber(totalDropsNeeded - completedDrops);
+        document.getElementById('dropsSpent').textContent = formatNumber(completedDrops);
+   
         document.getElementById('totalDistanceNeeded').textContent = totalDistanceNeeded.toLocaleString();
         document.getElementById('completedDistance').textContent = completedDistance.toLocaleString();
         document.getElementById('remainingDistance').textContent = remainingDistance.toLocaleString();
         document.getElementById('progressText').textContent = `${progressPercentage}%`;
         
-        // Animate all progress bars
-        setTimeout(() => {
-            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
-            
-            // Animate bike progress bars
-            document.querySelectorAll('.bike-progress-bar').forEach(bar => {
-                const progress = bar.getAttribute('data-progress');
-                bar.style.width = `${progress}%`;
-            });
-        }, 100);
+
+        document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+
         
-        // Populate activities panel
-        populateActivities(data.activities);
+        document.querySelectorAll('.bike-progress-bar').forEach(bar => {
+            const progress = bar.getAttribute('data-progress');
+            bar.style.width = `${progress}%`;
+        });
+
         
         console.log('Total distance needed:', totalDistanceNeeded);
         console.log('Completed distance:', completedDistance);
@@ -91,19 +90,48 @@ fetch('bikedata.json')
     })
     .catch(error => console.error('Error loading bike data:', error));
 
-// Function to convert h:mm:ss duration to fractional hours
-function durationToHours(duration) {
-    const parts = duration.split(':');
-    const hours = parseInt(parts[0], 10);
-    const minutes = parseInt(parts[1], 10);
-    const seconds = parseInt(parts[2], 10);
-    
-    return hours + (minutes / 60) + (seconds / 3600);
+async function updateActivitesFromCSV() {
+
+    fetch('sessions.csv').then(response => response.text()).then(csvText => {
+        const activities = csvText.split('\n').slice(1).map(line => {
+            const [date, start_time, start_drops, end_time, end_drops] = line.split(',');
+
+            return {
+                date: date.trim(),
+                start_time: start_time.trim(),
+                start_drops: parseInt(start_drops, 10),
+                end_time: end_time.trim(),
+                end_drops: parseInt(end_drops, 10)
+            };
+        });
+        populateActivities(activities);
+    }).catch(error => console.error('Error loading sessions data:', error));
+
 }
 
+function formatHoursToHHMM(hours) {
+    const totalMinutes = Math.round(hours * 60);
+    const hh = Math.floor(totalMinutes / 60);
+    const mm = totalMinutes % 60;
+
+    return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+}
+
+updateActivitesFromCSV();
+
 // Function to populate activities
+// activities is expected to be an array of objects 
+/* 
+{
+    "date" : "2026-12-12",
+    "start_time": " 03:53 PM",
+    "start_drops" : 250357,
+    "end_time": " 04:53 PM",
+    "end_drops": 251451
+}
+
+*/
 function populateActivities(activities) {
-    const startingDrops = 609654;
     let totalDuration = 0;
     let totalDropsEarned = 0;
     const activitiesContent = document.getElementById('activitiesContent');
@@ -115,16 +143,15 @@ function populateActivities(activities) {
     
     // Sort activities by timestamp (oldest first)
     const sortedActivities = [...activities].sort((a, b) => 
-        new Date(a.timestamp) - new Date(b.timestamp)
+        new Date(a.date) - new Date(b.date)
     );
 
 
     let activityListHTML = '';
 
     // Add individual activities
-    let currentDrops = startingDrops;
     sortedActivities.forEach(activity => {
-        const date = new Date(activity.timestamp);
+        const date = new Date(activity.date);
         const formattedDate = date.toLocaleDateString('en-US', { 
             year: 'numeric', 
             month: 'short', 
@@ -133,29 +160,37 @@ function populateActivities(activities) {
             minute: '2-digit'
         });
 
-        if (activity.starting_drops !== undefined) {
-            currentDrops = activity.starting_drops;
+        // if we lost drops it means some were spent so we should ignore this entry
+        if (activity.end_drops < activity.start_drops) {
+            return; // skip this activity if drops were lost
         }
 
-        activity.drops_earned = activity.drop_total - currentDrops;
-        activity.durationHours = durationToHours(activity.duration);
-        totalDuration += activity.durationHours;
+        activity.drops_earned = activity.end_drops - activity.start_drops;
+
+        const start_timestamp = new Date(activity.date + ' ' + activity.start_time);
+        const end_timestamp = new Date(activity.date + ' ' + activity.end_time);
+
+        activity.duration = Math.abs(end_timestamp - start_timestamp) / 36e5; // duration in hours
+        
+        totalDuration += activity.duration;
         totalDropsEarned+= activity.drops_earned;
 
         activityListHTML += `
             <div class="activity-item">
                 <div class="activity-date">${formattedDate}</div>
                 <div class="activity-details">
-                    <span>Duration: <strong>${activity.duration}</strong></span>
+                    <span>Duration: <strong>${formatHoursToHHMM(activity.duration)}</strong></span>
                     <span>Drops: <strong>${(activity.drops_earned).toLocaleString()}</strong></span>
                 </div>
             </div>
         `;
-        currentDrops = activity.drop_total;
     });
 
+    let dropsInBank = sortedActivities.at(-1).end_drops;
+    // Presumably the last activity shows the current drops in the bank. Maybe.
+    document.getElementById('dropsInBank').textContent = dropsInBank.toLocaleString();
+
         // Calculate average drops per hour
-    const completedDrops = sortedActivities[sortedActivities.length - 1].drop_total;
     const averageDropsPerHour = totalDuration > 0 ? totalDropsEarned / totalDuration : 0;
     
     // Create summary box
@@ -176,17 +211,30 @@ function populateActivities(activities) {
     console.log('Total activity duration (hours):', totalDuration.toFixed(2));
     console.log('Average drops per hour:', Math.round(averageDropsPerHour).toLocaleString());
     console.log('Total drops needed:', totalDropsNeeded);
-    let remainingHours = (totalDropsNeeded - completedDrops) / averageDropsPerHour;
-    
+    // This really doesn't belong here. 
+    let remainingHours = (totalDropsNeeded - completedDrops - dropsInBank) / averageDropsPerHour;
+    console.log("Remaining hours:", remainingHours);
+
     let hoursPerWeek = 3;
     let estimatedWeeks = remainingHours / hoursPerWeek;
 
     let estimatedCompletionDate = new Date();
     estimatedCompletionDate.setDate(estimatedCompletionDate.getDate() + estimatedWeeks * 7);
-    console.log('Estimated Completion Date:', estimatedCompletionDate);
 
+    
+    console.log('Estimated Completion Date:', estimatedCompletionDate);
+    
+    document.getElementById('remainingDrops').textContent = formatNumber(totalDropsNeeded - completedDrops - dropsInBank);
+    document.getElementById('completedDrops').textContent = formatNumber(dropsInBank + completedDrops);
     document.getElementById('estimatedCompletionDate').textContent = estimatedCompletionDate.toLocaleDateString();
     document.getElementById('dphRs').textContent = Math.round(averageDropsPerHour).toLocaleString();
+
+         
+    const dropProgressPercentage = totalDropsNeeded > 0 ? Math.round(((completedDrops + dropsInBank) / totalDropsNeeded) * 100) : 0;
+    console.log("Drop Progress:", dropProgressPercentage);
+    document.getElementById('dropProgressText').textContent = `${dropProgressPercentage}%`;
+    document.getElementById('dropProgressBar').style.width = `${dropProgressPercentage}%`;
+
     activitiesContent.innerHTML = activitiesHTML;
 }
 

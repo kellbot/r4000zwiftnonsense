@@ -1,0 +1,24 @@
+
+rest_command:
+  github_get_zwift_log:
+    url: "https://api.github.com/repos/your_file_path_here"
+    method: GET
+    headers:
+      Authorization: !secret github_token
+      Accept: "application/vnd.github+json"
+      X-GitHub-Api-Version: "2026-03-10"
+
+  github_put_zwift_log:
+    url: "https://api.github.com/repos/your_file_path_here"
+    method: PUT
+    headers:
+      Authorization: !secret github_token
+      Accept: "application/vnd.github+json"
+      X-Github-Api-Version: "2026-03-10"
+    content_type: "application/json"
+    payload: >-
+      {{ {
+        "message": message,
+        "content": content | base64_encode,
+        "sha": sha
+      } | to_json }}
