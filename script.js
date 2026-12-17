@@ -93,9 +93,11 @@ fetch('bikedata.json')
 async function updateActivitesFromCSV() {
 
     fetch('sessions.csv').then(response => response.text()).then(csvText => {
-        const activities = csvText.split('\n').slice(1).map(line => {
+        const activities = csvText.split('\n').slice(1).filter(line => (line.length > 0)).map(line => {
+            
+            console.log(line.length);
             const [date, start_time, start_drops, end_time, end_drops] = line.split(',');
-
+            console.log(date);
             return {
                 date: date.trim(),
                 start_time: start_time.trim(),
@@ -104,6 +106,7 @@ async function updateActivitesFromCSV() {
                 end_drops: parseInt(end_drops, 10)
             };
         });
+        console.log(activities);
         populateActivities(activities);
     }).catch(error => console.error('Error loading sessions data:', error));
 
