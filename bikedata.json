@@ -92,15 +92,15 @@
                     "level": 4,
                     "price": 100000,
                     "distance_needed": 190,
-                    "distance_completed": 0,
-                    "purchased": false,
+                    "distance_completed": 190,
+                    "purchased": true,
                     "purchase_date": null
                 },
                 {
                     "level": 5,
                     "price": 150000,
                     "distance_needed": 220,
-                    "distance_completed": 0,
+                    "distance_completed": 120,
                     "purchased": false,
                     "purchase_date": null
                 }
